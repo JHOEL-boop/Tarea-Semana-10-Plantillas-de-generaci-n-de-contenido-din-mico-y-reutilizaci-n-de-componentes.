@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Bienvenido</h2>
+  <p>
+    Este sistema es un ejemplo de Flask con plantillas, estilos y rutas.
+    Aquí puedes ver páginas como productos, clientes y una factura simple.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Productos</h3>
+      <p>Lista dinámica de productos (nombre, precio, stock).</p>
+      <a class="btn" href="{{ url_for('productos') }}">Ver productos</a>
+    </div>
+
+    <div class="card">
+      <h3>Clientes</h3>
+      <p>Lista dinámica de clientes con su ciudad.</p>
+      <a class="btn" href="{{ url_for('clientes') }}">Ver clientes</a>
+    </div>
+
+    <div class="card">
+      <h3>Factura</h3>
+      <p>Ejemplo de factura con items y total calculado.</p>
+      <a class="btn" href="{{ url_for('factura') }}">Ver factura</a>
+    </div>
+  </div>
+{% endblock %}

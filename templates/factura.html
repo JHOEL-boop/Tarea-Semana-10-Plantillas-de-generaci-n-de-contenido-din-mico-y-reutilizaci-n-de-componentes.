@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Factura</h2>
+
+  <p><b>Número:</b> {{ factura.numero }}</p>
+  <p><b>Cliente:</b> {{ factura.cliente }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in factura.items %}
+      <tr>
+        <td>{{ i.producto }}</td>
+        <td>{{ i.cantidad }}</td>
+        <td>${{ "%.2f"|format(i.precio) }}</td>
+        <td>${{ "%.2f"|format(i.cantidad * i.precio) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>Total: ${{ "%.2f"|format(total) }}</h3>
+{% endblock %}

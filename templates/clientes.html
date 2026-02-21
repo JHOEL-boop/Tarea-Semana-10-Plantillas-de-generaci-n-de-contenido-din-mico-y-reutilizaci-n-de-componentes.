@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Clientes</h2>
+
+  <ul class="list">
+    {% for c in clientes %}
+      <li><b>{{ c.nombre }}</b> — {{ c.ciudad }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
